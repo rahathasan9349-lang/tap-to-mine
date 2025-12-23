@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tap Token - Official Mining</title>
+    <style>
+        body { 
+            background: radial-gradient(circle, #0f172a, #000); 
+            color: white; font-family: 'Inter', sans-serif; 
+            text-align: center; margin: 0; overflow: hidden; height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+        .header { position: absolute; top: 30px; }
+        .score-container { 
+            font-size: 52px; font-weight: 800; color: #facc15; 
+            display: flex; align-items: center; gap: 10px;
+            text-shadow: 0 0 20px rgba(250, 204, 21, 0.4); 
+        }
+        .subtitle { color: #94a3b8; font-size: 16px; margin-top: 5px; letter-spacing: 1px; }
+        
+        .coin-btn { 
+            width: 240px; height: 240px; border-radius: 50%; 
+            background: url('https://cryptologos.cc/logos/toncoin-ton-logo.png') no-repeat center;
+            background-size: cover; border: 10px solid #2563eb; cursor: pointer;
+            box-shadow: 0 0 50px rgba(37, 99, 235, 0.5); transition: transform 0.05s;
+            user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+        .coin-btn:active { transform: scale(0.90); }
+        
+        .footer { position: absolute; bottom: 40px; width: 90%; max-width: 400px; }
+        .stats-grid { 
+            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; 
+            background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-item { font-size: 14px; color: #cbd5e1; }
+        .stat-value { display: block; font-weight: bold; color: white; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="score-container">
+            <img src="https://cryptologos.cc/logos/toncoin-ton-logo.png" width="40" height="40">
+            <span id="balance">0</span>
+        </div>
+        <div class="subtitle">TAP TO MINE $TOKEN</div>
+    </div>
+
+    <div class="coin-btn" id="coinBtn"></div>
+
+    <div class="footer">
+        <div class="stats-grid">
+            <div class="stat-item">TEAM MEMBERS <span class="stat-value" id="team">0</span></div>
+            <div class="stat-item">MINING SPEED <span class="stat-value">+1 / Tap</span></div>
+        </div>
+    </div>
+
+    <script>
+        // LocalStorage usage to save progress
+        let balance = localStorage.getItem('tap_balance') ? parseInt(localStorage.getItem('tap_balance')) : 0;
+        document.getElementById('balance').innerText = balance.toLocaleString();
+
+        const coinBtn = document.getElementById('coinBtn');
+
+        // Handling both Touch and Click
+        function handleTap(e) {
+            e.preventDefault();
+            balance += 1;
+            document.getElementById('balance').innerText = balance.toLocaleString();
+            localStorage.setItem('tap_balance', balance);
+            
+            // Haptic Feedback
+            if (navigator.vibrate) navigator.vibrate(15);
+        }
+
+        coinBtn.addEventListener('touchstart', handleTap);
+        coinBtn.addEventListener('mousedown', handleTap);
+
+    </script>
+</body>
+</html>
